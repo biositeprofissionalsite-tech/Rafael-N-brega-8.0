@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAFAEL | PRIVATE BROKERAGE - SUDOESTE BRASÍLIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@100;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-light: #F9E6B3;
+            --dark: #050505;
+            --bg-card: rgba(20, 20, 20, 0.8);
+            --white: #ffffff;
+            --gray: #A0A0A0;
+            --font-main: 'Montserrat', sans-serif;
+            --font-title: 'Cinzel', serif;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+        }
+
+        /* Efeito de Fundo Premium */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%);
+            z-index: -2;
+        }
+
+        /* Header Monumental */
+        header {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            position: relative;
+        }
+
+        header h1 {
+            font-family: var(--font-title);
+            font-size: 5rem;
+            color: var(--gold);
+            letter-spacing: 12px;
+            text-shadow: 0 0 40px rgba(197, 160, 89, 0.3);
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        header p {
+            font-weight: 100;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+
+        /* Portfolio Grid */
+        .portfolio {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        /* Card Premium Glassmorphism */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: rgba(197, 160, 89, 0.5);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            background-color: #1a1a1a;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: grayscale(20%);
+        }
+
+        .card:hover .img-wrapper img {
+            transform: scale(1.08);
+            filter: grayscale(0%);
+        }
+
+        .card-content {
+            padding: 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-tag {
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-weight: 300;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Botões Premium */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--white);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.5);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+
+        /* Footer Premium */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid rgba(197, 160, 89, 0.1);
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.8rem; letter-spacing: 4px; }
+            header p { letter-spacing: 4px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RAFAEL</h1>
+        <p>Private Brokerage Sudoeste</p>
+    </header>
+
+    <section class="portfolio">
+        <div class="grid">
+            
+            <div class="card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=800&auto=format&fit=crop" alt="Residencial Diamante">
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">Sudoeste Prime</span>
+                    <h3 class="card-title">Residencial Diamante</h3>
+                    <p class="card-description">O máximo em exclusividade e luxo. Até 5 suítes no topo da pirâmide imobiliária.</p>
+                    <a href="https://emplavi.com.br/empreendimentos/residencial-diamante/" target="_blank" class="btn btn-gold">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" target="_blank" class="btn btn-outline">Consultoria VIP</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Residencial Esmeralda">
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">Sudoeste Luxo</span>
+                    <h3 class="card-title">Residencial Esmeralda</h3>
+                    <p class="card-description">Elegância absoluta e amplitude. 4 suítes para o legado da sua família.</p>
+                    <a href="https://emplavi.com.br/empreendimentos/residencial-esmeralda/?gad_source=1&gad_campaignid=23123477021&gclid=CjwKCAiA2PrMBhA4EiwAwpHyC-S2OZMzIGsh5LRzd-742DxFq-D4nQLuTrL-DFG1dVFhLwbEBFAcRxoCHEoQAvD_BwE" target="_blank" class="btn btn-gold">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" target="_blank" class="btn btn-outline">Consultoria VIP</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1598918236120-d3361e649033?q=80&w=800&auto=format&fit=crop" alt="Residencial Rubi">
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">Sudoeste Premium</span>
+                    <h3 class="card-title">Residencial Rubi</h3>
+                    <p class="card-description">Alto padrão em cada detalhe. 4 suítes feitas para quem exige o melhor.</p>
+                    <a href="https://emplavi.com.br/empreendimentos/residencial-rubi/" target="_blank" class="btn btn-gold">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" target="_blank" class="btn btn-outline">Consultoria VIP</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Residencial Topázio">
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">Sudoeste Elegance</span>
+                    <h3 class="card-title">Residencial Topázio</h3>
+                    <p class="card-description">Espaço e sofisticação. 3 suítes para viver o melhor de Brasília.</p>
+                    <a href="https://emplavi.com.br/empreendimentos/residencial-topazio/?gad_source=1&gad_campaignid=21929166120&gclid=CjwKCAiA2PrMBhA4EiwAwpHyC0UF48ei4MgYuNjmvGxd-Kl9hlhvhNPKzuor6Hk0ZoDq-QBD15qQARoCpdYQAvD_BwE" target="_blank" class="btn btn-gold">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" target="_blank" class="btn btn-outline">Consultoria VIP</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Residencial Ametista">
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">Sudoeste Prestige</span>
+                    <h3 class="card-title">Residencial Ametista</h3>
+                    <p class="card-description">Conforto e praticidade. 2 quartos em um projeto moderno no coração do Sudoeste.</p>
+                    <a href="https://emplavi.com.br/empreendimentos/residencial-ametista/" target="_blank" class="btn btn-gold">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" target="_blank" class="btn btn-outline">Consultoria VIP</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Rafael Private Broker. Todos os direitos reservados.
+    </footer>
+
+</body>
+</html>
+
